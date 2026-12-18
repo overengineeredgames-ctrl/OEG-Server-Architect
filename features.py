@@ -397,7 +397,7 @@ class RoleSelect(discord.ui.Select):
 
 class RoleMenuView(discord.ui.View):
     def __init__(self, role_list):
-        super().__init__(timeout=None)
+        super().__init__(timeout=600)
         self.add_item(RoleSelect(role_list))
 
 
