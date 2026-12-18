@@ -27,6 +27,14 @@
       "name": "POLITICAL NEWS",
       "channels": [
         {
+          "name": "welcome",
+          "topic": "Welcome to the political news community."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the discussion and community rules before participating."
+        },
+        {
           "name": "announcements",
           "topic": "Official server announcements."
         },
