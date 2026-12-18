@@ -87,10 +87,14 @@ def blueprint_summary(name: str, data: dict) -> str:
     ]
     for role in roles[:15]:
         colour = role.get("colour", "5865F2").replace("#", "")
-        lines.append(f"• {role['name']} — #{colour.upper()}")
+        permissions = [name.replace("_", " ") for name, enabled in role.get("permissions", {}).items() if enabled]
+        permission_note = f" | Permissions: {', '.join(permissions[:5])}" if permissions else ""
+        lines.append(f"• {role['name']} — #{colour.upper()}{permission_note}")
     lines.extend(["", "**Server layout**"])
     for category in categories:
-        lines.append(f"**{category['name']}**")
+        visible_to = category.get("visible_to_roles", [])
+        access_note = f" _(private: {', '.join(visible_to)})_" if visible_to else ""
+        lines.append(f"**{category['name']}**{access_note}")
         for channel in category.get("channels", []):
             prefix = "🔊" if channel.get("type") == "voice" else "#"
             topic = channel.get("topic") or channel.get("description")
