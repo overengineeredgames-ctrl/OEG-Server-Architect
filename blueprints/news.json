@@ -27,6 +27,14 @@
       "name": "THE NEWSROOM",
       "channels": [
         {
+          "name": "welcome",
+          "topic": "Welcome to the server. Start here for important information."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the community rules before participating."
+        },
+        {
           "name": "announcements",
           "topic": "Official newsroom announcements."
         },
