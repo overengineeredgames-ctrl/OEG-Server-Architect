@@ -82,8 +82,23 @@ async def build_server(guild: discord.Guild, data: dict):
         category_name = category_data["name"]
         category = discord.utils.get(guild.categories, name=category_name)
         if category is None:
+            overwrites = None
+            visible_to = category_data.get("visible_to_roles", [])
+            if visible_to:
+                overwrites = {
+                    guild.default_role: discord.PermissionOverwrite(view_channel=False)
+                }
+                for role_name in visible_to:
+                    role = role_map.get(role_name)
+                    if role is not None:
+                        overwrites[role] = discord.PermissionOverwrite(
+                            view_channel=True,
+                            send_messages=True,
+                            read_message_history=True,
+                        )
             category = await guild.create_category(
                 category_name,
+                overwrites=overwrites,
                 reason="OEG Server Architect blueprint",
             )
             created_categories += 1
