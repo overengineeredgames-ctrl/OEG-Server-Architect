@@ -1,0 +1,96 @@
+{
+  "display_name": "Political News Server",
+  "description": "A political news and discussion server with editorial staff areas and civil discussion channels.",
+  "roles": [
+    {
+      "name": "Owner",
+      "colour": "C0392B",
+      "hoist": true
+    },
+    {
+      "name": "Editor",
+      "colour": "E67E22",
+      "hoist": true
+    },
+    {
+      "name": "Journalist",
+      "colour": "3498DB",
+      "hoist": true
+    },
+    {
+      "name": "Community Member",
+      "colour": "95A5A6"
+    }
+  ],
+  "categories": [
+    {
+      "name": "POLITICAL NEWS",
+      "channels": [
+        {
+          "name": "announcements",
+          "topic": "Official server announcements."
+        },
+        {
+          "name": "breaking-news",
+          "topic": "Breaking political news."
+        },
+        {
+          "name": "government",
+          "topic": "Government and public policy coverage."
+        },
+        {
+          "name": "elections",
+          "topic": "Election coverage and updates."
+        }
+      ]
+    },
+    {
+      "name": "PUBLIC FORUM",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "General political discussion. Keep it civil."
+        },
+        {
+          "name": "policy-debate",
+          "topic": "Debate policies and proposals respectfully."
+        },
+        {
+          "name": "world-politics",
+          "topic": "International political news and discussion."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Town Hall",
+          "type": "voice"
+        },
+        {
+          "name": "Debate Room",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "NEWSROOM STAFF",
+      "visible_to_roles": [
+        "Owner",
+        "Editor",
+        "Journalist"
+      ],
+      "channels": [
+        {
+          "name": "editorial-chat",
+          "topic": "Private editorial discussion."
+        },
+        {
+          "name": "coverage-planning",
+          "topic": "Plan political coverage."
+        }
+      ]
+    }
+  ]
+}
