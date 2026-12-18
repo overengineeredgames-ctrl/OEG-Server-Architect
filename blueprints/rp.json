@@ -1,0 +1,87 @@
+{
+  "display_name": "Roleplay Server",
+  "description": "A general roleplay community with character setup, in-character spaces, and staff support.",
+  "roles": [
+    {
+      "name": "RP Owner",
+      "colour": "C0392B",
+      "hoist": true
+    },
+    {
+      "name": "RP Moderator",
+      "colour": "E67E22",
+      "hoist": true
+    },
+    {
+      "name": "Player",
+      "colour": "3498DB",
+      "hoist": true
+    },
+    {
+      "name": "New Player",
+      "colour": "95A5A6"
+    }
+  ],
+  "categories": [
+    {
+      "name": "GETTING STARTED",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the roleplay."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the roleplay rules."
+        },
+        {
+          "name": "announcements",
+          "topic": "Roleplay updates."
+        },
+        {
+          "name": "character-creation",
+          "topic": "Create and submit your character."
+        }
+      ]
+    },
+    {
+      "name": "ROLEPLAY",
+      "channels": [
+        {
+          "name": "in-character",
+          "topic": "Main in-character roleplay."
+        },
+        {
+          "name": "out-of-character",
+          "topic": "Out-of-character chat."
+        },
+        {
+          "name": "story-planning",
+          "topic": "Coordinate storylines."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Roleplay Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF ROOM",
+      "visible_to_roles": [
+        "RP Owner",
+        "RP Moderator"
+      ],
+      "channels": [
+        {
+          "name": "staff-chat",
+          "topic": "Private staff discussion."
+        }
+      ]
+    }
+  ]
+}
