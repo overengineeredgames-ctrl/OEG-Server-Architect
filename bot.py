@@ -15,7 +15,11 @@ BLUEPRINT_DIR = Path(__file__).parent / "blueprints"
 BLUEPRINT_DIR.mkdir(exist_ok=True)
 
 intents = discord.Intents.default()
+intents.members = True  # Required for automatic welcome messages and member statistics.
 bot = commands.Bot(command_prefix="!", intents=intents)
+
+from features import register_feature_commands
+register_feature_commands(bot)
 
 TYPE_CHOICES = [
     app_commands.Choice(name="Business", value="business"),
