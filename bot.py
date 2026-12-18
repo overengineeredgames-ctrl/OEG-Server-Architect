@@ -164,6 +164,73 @@ async def on_ready():
     log.info("OEG Server Architect is online.")
 
 
+
+class ResetConfirmView(discord.ui.View):
+    def __init__(self, guild: discord.Guild, requester_id: int):
+        super().__init__(timeout=60)
+        self.guild = guild
+        self.requester_id = requester_id
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        if interaction.user.id != self.requester_id:
+            await interaction.response.send_message(
+                "Only the person who started this reset can confirm it.", ephemeral=True
+            )
+            return False
+        return True
+
+    @discord.ui.button(label="Yes, reset server", style=discord.ButtonStyle.danger)
+    async def confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await interaction.response.edit_message(
+            content="Reset started. I'm removing channels, categories, and eligible custom roles...",
+            view=None,
+        )
+        deleted_channels = 0
+        deleted_categories = 0
+        deleted_roles = 0
+
+        for channel in list(self.guild.channels):
+            if isinstance(channel, discord.CategoryChannel):
+                continue
+            try:
+                await channel.delete(reason="OEG Server Architect server reset")
+                deleted_channels += 1
+            except discord.HTTPException:
+                log.exception("Could not delete channel %s", channel.name)
+
+        for category in list(self.guild.categories):
+            try:
+                await category.delete(reason="OEG Server Architect server reset")
+                deleted_categories += 1
+            except discord.HTTPException:
+                log.exception("Could not delete category %s", category.name)
+
+        bot_member = self.guild.get_member(bot.user.id) if bot.user else None
+        bot_top_role = bot_member.top_role if bot_member else None
+        for role in list(self.guild.roles):
+            if role.is_default() or role.managed:
+                continue
+            if bot_top_role and role >= bot_top_role:
+                continue
+            try:
+                await role.delete(reason="OEG Server Architect server reset")
+                deleted_roles += 1
+            except discord.HTTPException:
+                log.exception("Could not delete role %s", role.name)
+
+        await interaction.followup.send(
+            "**Server reset finished.**\n"
+            f"Deleted {deleted_channels} channels, {deleted_categories} categories, "
+            f"and {deleted_roles} custom roles.\n"
+            "The @everyone role, managed integration roles, and the bot's own role were kept.",
+            ephemeral=True,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
+    async def cancel(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await interaction.response.edit_message(content="Server reset cancelled. Nothing was deleted.", view=None)
+
+
 @bot.tree.command(name="config", description="Preview or build a server layout.")
 @app_commands.describe(
     action="Choose what to do",
@@ -174,6 +241,7 @@ async def on_ready():
     app_commands.Choice(name="List server types", value="list"),
     app_commands.Choice(name="Preview layout", value="preview"),
     app_commands.Choice(name="Build server", value="print"),
+    app_commands.Choice(name="Clear server / reset to default", value="clear"),
 ])
 async def config(
     interaction: discord.Interaction,
@@ -181,6 +249,27 @@ async def config(
     name: str = "",
     theme: str = "",
 ):
+    if action.value == "clear":
+        if not interaction.guild:
+            await interaction.response.send_message("Use this command inside a Discord server.", ephemeral=True)
+            return
+        if not interaction.user.guild_permissions.manage_guild:
+            await interaction.response.send_message(
+                "You need the **Manage Server** permission to reset this server.", ephemeral=True
+            )
+            return
+        warning = (
+            "**Are you sure you want to reset this server?**\n"
+            "This permanently deletes all channels and categories, plus custom roles the bot can manage. "
+            "Messages inside deleted channels will also be lost.\n\n"
+            "The @everyone role, managed integration roles, and the bot's own role will be kept. "
+            "This cannot be undone."
+        )
+        await interaction.response.send_message(
+            warning, view=ResetConfirmView(interaction.guild, interaction.user.id), ephemeral=True
+        )
+        return
+
     if action.value == "list":
         files = sorted(path.stem for path in BLUEPRINT_DIR.glob("*.json"))
         types = sorted({item.split("-")[0] for item in files})
