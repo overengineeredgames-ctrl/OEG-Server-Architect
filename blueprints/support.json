@@ -1,0 +1,113 @@
+{
+  "display_name": "Support Server",
+  "description": "A help and support community with guidance, questions, announcements, and private staff coordination.",
+  "roles": [
+    {
+      "name": "Support Lead",
+      "colour": "C0392B",
+      "hoist": true,
+      "permissions": {
+        "manage_guild": true,
+        "manage_channels": true,
+        "manage_roles": true
+      }
+    },
+    {
+      "name": "Support Team",
+      "colour": "E67E22",
+      "hoist": true,
+      "permissions": {
+        "manage_messages": true
+      }
+    },
+    {
+      "name": "Helper",
+      "colour": "3498DB",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "2ECC71"
+    },
+    {
+      "name": "New Member",
+      "colour": "95A5A6"
+    }
+  ],
+  "categories": [
+    {
+      "name": "GETTING STARTED",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome! Read this channel to get started."
+        },
+        {
+          "name": "rules",
+          "topic": "Support community guidelines."
+        },
+        {
+          "name": "announcements",
+          "topic": "Service updates and support notices."
+        }
+      ]
+    },
+    {
+      "name": "HELP CENTER",
+      "channels": [
+        {
+          "name": "faq",
+          "topic": "Frequently asked questions and answers."
+        },
+        {
+          "name": "get-help",
+          "topic": "Ask the community for assistance."
+        },
+        {
+          "name": "guides",
+          "topic": "Helpful guides and tutorials."
+        },
+        {
+          "name": "feedback",
+          "topic": "Share suggestions and report your experience."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "General community conversation."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Help Lounge",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "SUPPORT STAFF",
+      "visible_to_roles": [
+        "Support Lead",
+        "Support Team",
+        "Helper"
+      ],
+      "channels": [
+        {
+          "name": "staff-chat",
+          "topic": "Private support team discussion."
+        },
+        {
+          "name": "issue-review",
+          "topic": "Review reported issues and requests."
+        }
+      ]
+    }
+  ]
+}
