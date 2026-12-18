@@ -1,0 +1,87 @@
+{
+  "display_name": "Faction Server",
+  "description": "A general-purpose faction community with leadership, members, diplomacy, and announcements.",
+  "roles": [
+    {
+      "name": "Faction Leader",
+      "colour": "C0392B",
+      "hoist": true
+    },
+    {
+      "name": "Officer",
+      "colour": "E67E22",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "3498DB",
+      "hoist": true
+    },
+    {
+      "name": "Recruit",
+      "colour": "95A5A6"
+    }
+  ],
+  "categories": [
+    {
+      "name": "FACTION HQ",
+      "channels": [
+        {
+          "name": "announcements",
+          "topic": "Official faction announcements."
+        },
+        {
+          "name": "rules",
+          "topic": "Faction rules and expectations."
+        },
+        {
+          "name": "leadership",
+          "topic": "Leadership updates and decisions."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "Faction member chat."
+        },
+        {
+          "name": "operations",
+          "topic": "Coordinate faction activities."
+        },
+        {
+          "name": "diplomacy",
+          "topic": "Alliances and relations with other factions."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Faction Voice",
+          "type": "voice"
+        },
+        {
+          "name": "Leadership Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "LEADERSHIP ONLY",
+      "visible_to_roles": [
+        "Faction Leader",
+        "Officer"
+      ],
+      "channels": [
+        {
+          "name": "officer-chat",
+          "topic": "Private leadership discussion."
+        }
+      ]
+    }
+  ]
+}
