@@ -4,27 +4,62 @@ A Discord server layout builder by Overengineered Games.
 
 ## Commands
 
-Use the slash command `/config`:
+### `/config`
 
-- `action:list` — list available server types and themed layouts.
-- `action:preview name:faction` — preview the default faction layout.
-- `action:preview name:faction theme:gaming` — preview the gaming faction layout.
-- `action:preview name:news theme:politics` — preview the political news layout.
-- `action:print name:rp` — build the default roleplay layout.
-- `action:print name:faction theme:gaming` — build the gaming faction layout.
+- **Action** — List server types and themes, preview a layout, or build a server.
+- **Type** — Choose a server type from the dropdown.
+- **Theme** — Optional dropdown. If that type/theme combination is not available, the bot uses the type's default layout and says so.
 
-The theme is optional. If a requested theme does not exist for a server type, the bot uses that type's default blueprint and tells you.
+Examples:
+- `/config action:Preview layout type:Faction`
+- `/config action:Preview layout type:News theme:Politics`
+- `/config action:Build server type:Gaming theme:Modern`
+- `/config action:List server types and themes`
 
-## Included layouts
+### `/reset`
 
-- `faction` — general faction server
-- `faction-gaming` — gaming faction server
-- `news` — general news server
-- `news-politics` — political news server
-- `rp` — general roleplay server
-- `starter` — simple community server
+Privately asks for confirmation, then deletes channels, categories, and custom roles the bot can manage. It creates exactly one text channel named `#general`. Discord-managed roles, `@everyone`, and roles the bot cannot manage are preserved. Deleted messages cannot be recovered.
 
-Blueprints are JSON files in `blueprints/`. Add another file to add a layout; for example, `militaryrp-modern.json` is selected with `name:militaryrp theme:modern`.
+## Included server types
+
+- Business
+- Community
+- Faction
+- Gaming
+- Government
+- News
+- Roleplay (RP)
+- Starter Community
+- Support
+
+## Included themes
+
+- Gaming
+- Politics
+- Modern
+- Professional
+- Community
+
+Not every theme is available for every type. Unsupported combinations fall back to that type's default blueprint.
+
+## Blueprint features
+
+Blueprint JSON files support:
+- Roles, role colors, and selected Discord role permissions.
+- Categories and private category visibility using `visible_to_roles`.
+- Text and voice channels.
+- Text channel topics/descriptions.
+- Welcome and rules channels where appropriate.
+
+Blueprint files live in `blueprints/`. To add a type, add `<type>.json`. To add a themed layout, add `<type>-<theme>.json`.
+
+## Build behavior and permissions
+
+Builds are additive: existing roles, categories, and channels are left untouched. The bot only creates missing items. The bot reports created items and individual failures privately to the command runner.
+
+The person running a build or reset needs **Manage Server**. The bot needs **Manage Roles** and **Manage Channels**, plus permission to view and send interaction responses. Move the bot's role above the roles it needs to create or delete.
+
+Private categories use the `visible_to_roles` list in a blueprint. Make sure those role names match roles defined in the same blueprint.
 
 ## Run the bot
 
@@ -34,13 +69,3 @@ Blueprints are JSON files in `blueprints/`. Add another file to add a layout; fo
 4. Start it with `python bot.py`.
 
 Never commit the bot token or paste it into source code. Add it only as a private environment variable/secret in the hosting service.
-
-## Discord permissions
-
-Invite the bot with the `bot` and `applications.commands` OAuth scopes. It needs Manage Roles, Manage Channels, View Channels, Send Messages, and Read Message History. Move the bot's role above the roles it needs to create.
-
-The person running a build command must have Manage Server. Builds are additive: existing roles and channels are not deleted or edited. Private categories can use `visible_to_roles` in a blueprint.
-
-## Status
-
-The command system and starter blueprints are committed. The bot still needs to be started on a host with the private `DISCORD_TOKEN` environment variable before it will appear online.
