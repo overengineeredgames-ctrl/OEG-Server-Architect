@@ -1,0 +1,114 @@
+{
+  "display_name": "Gaming Faction Server",
+  "description": "A faction server organized around gaming groups, events, and operations.",
+  "roles": [
+    {
+      "name": "Faction Leader",
+      "colour": "C0392B",
+      "hoist": true
+    },
+    {
+      "name": "Commander",
+      "colour": "E67E22",
+      "hoist": true
+    },
+    {
+      "name": "Squad Leader",
+      "colour": "F1C40F",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "3498DB",
+      "hoist": true
+    },
+    {
+      "name": "Recruit",
+      "colour": "95A5A6"
+    }
+  ],
+  "categories": [
+    {
+      "name": "START HERE",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the faction."
+        },
+        {
+          "name": "rules",
+          "topic": "Faction and gaming rules."
+        },
+        {
+          "name": "announcements",
+          "topic": "Faction news and updates."
+        }
+      ]
+    },
+    {
+      "name": "FACTION",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "Faction discussion."
+        },
+        {
+          "name": "looking-for-group",
+          "topic": "Find people to play with."
+        },
+        {
+          "name": "game-chat",
+          "topic": "Talk about the games your faction plays."
+        },
+        {
+          "name": "events",
+          "topic": "Plan faction game nights and events."
+        }
+      ]
+    },
+    {
+      "name": "OPERATIONS",
+      "channels": [
+        {
+          "name": "operations-chat",
+          "topic": "Coordinate team activities."
+        },
+        {
+          "name": "strategy",
+          "topic": "Discuss tactics and plans."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "General Gaming",
+          "type": "voice"
+        },
+        {
+          "name": "Squad One",
+          "type": "voice"
+        },
+        {
+          "name": "Squad Two",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "COMMAND STAFF",
+      "visible_to_roles": [
+        "Faction Leader",
+        "Commander",
+        "Squad Leader"
+      ],
+      "channels": [
+        {
+          "name": "command-chat",
+          "topic": "Private command staff discussion."
+        }
+      ]
+    }
+  ]
+}
