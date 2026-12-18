@@ -18,17 +18,42 @@ intents = discord.Intents.default()
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 
-def load_blueprint(name: str):
-    # Blueprint names are filenames, not arbitrary paths.
-    safe_name = re.sub(r"[^a-z0-9_-]", "", name.lower().replace(" ", "-"))
-    if not safe_name:
-        raise ValueError("Enter a valid blueprint name.")
-    path = BLUEPRINT_DIR / f"{safe_name}.json"
-    if not path.is_file():
-        raise FileNotFoundError(f"I couldn't find a blueprint named **{safe_name}**.")
-    with path.open("r", encoding="utf-8") as file:
+def safe_key(value: str) -> str:
+    return re.sub(r"[^a-z0-9_-]", "", value.lower().strip().replace(" ", "-"))
+
+
+def load_blueprint(server_type: str, theme: str = ""):
+    # Names are converted to safe filename keys; users cannot select arbitrary paths.
+    type_key = safe_key(server_type)
+    theme_key = safe_key(theme) if theme else ""
+    if not type_key:
+        raise ValueError("Enter a valid server type, such as faction, news, or rp.")
+
+    if theme_key:
+        themed_path = BLUEPRINT_DIR / f"{type_key}-{theme_key}.json"
+        if themed_path.is_file():
+            selected_path = themed_path
+            selected_key = f"{type_key}-{theme_key}"
+            used_fallback = False
+        else:
+            selected_path = BLUEPRINT_DIR / f"{type_key}.json"
+            selected_key = type_key
+            used_fallback = True
+    else:
+        selected_path = BLUEPRINT_DIR / f"{type_key}.json"
+        selected_key = type_key
+        used_fallback = False
+
+    if not selected_path.is_file():
+        raise FileNotFoundError(
+            f"No blueprint exists for **{type_key}**"
+            + (f" with the **{theme_key}** theme" if theme_key else "")
+            + ". Use /config action:list to see available server types."
+        )
+
+    with selected_path.open("r", encoding="utf-8") as file:
         data = json.load(file)
-    return safe_name, data
+    return selected_key, data, used_fallback
 
 
 def blueprint_summary(name: str, data: dict) -> str:
@@ -55,13 +80,11 @@ def blueprint_summary(name: str, data: dict) -> str:
 
 
 async def build_server(guild: discord.Guild, data: dict):
-    # Safe, additive build: creates missing items and never deletes or edits
-    # existing channels, roles, or permissions.
+    # Safe, additive build: creates missing items and never deletes or edits existing ones.
     created_roles = 0
     created_categories = 0
     created_channels = 0
 
-    existing_role_names = {role.name for role in guild.roles}
     role_map = {}
     for role_data in data.get("roles", []):
         role_name = role_data["name"]
@@ -139,57 +162,66 @@ async def on_ready():
     log.info("OEG Server Architect is online.")
 
 
-@bot.tree.command(name="config", description="Preview or build a saved server blueprint.")
+@bot.tree.command(name="config", description="Preview or build a server layout.")
 @app_commands.describe(
     action="Choose what to do",
-    name="The blueprint name, such as starter",
+    name="Server type, such as faction, news, or rp",
+    theme="Optional theme, such as gaming or politics",
 )
 @app_commands.choices(action=[
-    app_commands.Choice(name="List blueprints", value="list"),
-    app_commands.Choice(name="Preview blueprint", value="preview"),
+    app_commands.Choice(name="List server types", value="list"),
+    app_commands.Choice(name="Preview layout", value="preview"),
     app_commands.Choice(name="Build server", value="print"),
-    app_commands.Choice(name="Blueprint info", value="info"),
 ])
 async def config(
     interaction: discord.Interaction,
     action: app_commands.Choice[str],
     name: str = "",
+    theme: str = "",
 ):
     if action.value == "list":
-        names = sorted(path.stem for path in BLUEPRINT_DIR.glob("*.json"))
-        if not names:
-            await interaction.response.send_message("No blueprints have been added yet.", ephemeral=True)
+        files = sorted(path.stem for path in BLUEPRINT_DIR.glob("*.json"))
+        types = sorted({item.split("-")[0] for item in files})
+        if not types:
+            message = "No blueprints have been added yet."
         else:
-            await interaction.response.send_message(
-                "**Available blueprints**\n" + "\n".join(f"• {item}" for item in names),
-                ephemeral=True,
-            )
+            message = "**Available server types**\n" + "\n".join(f"• {item}" for item in types)
+            themed = [item for item in files if "-" in item]
+            if themed:
+                message += "\n\n**Available themed layouts**\n" + "\n".join(f"• {item}" for item in themed)
+        await interaction.response.send_message(message[:1900], ephemeral=True)
         return
 
     if not name.strip():
-        await interaction.response.send_message("Please provide a blueprint name.", ephemeral=True)
-        return
-
-    try:
-        safe_name, data = load_blueprint(name)
-    except (ValueError, FileNotFoundError, json.JSONDecodeError) as error:
-        await interaction.response.send_message(str(error), ephemeral=True)
-        return
-
-    if action.value in ("preview", "info"):
         await interaction.response.send_message(
-            blueprint_summary(safe_name, data)[:1900],
+            "Please enter a server type, such as **faction**, **news**, or **rp**.",
             ephemeral=True,
         )
         return
 
+    try:
+        selected_key, data, used_fallback = load_blueprint(name, theme)
+    except (ValueError, FileNotFoundError, json.JSONDecodeError) as error:
+        await interaction.response.send_message(str(error), ephemeral=True)
+        return
+
+    if action.value == "preview":
+        message = blueprint_summary(selected_key, data)
+        if used_fallback:
+            message = (
+                f"No **{safe_key(theme)}** theme exists for **{safe_key(name)}** yet, "
+                "so here's the default layout instead.\n\n" + message
+            )
+        await interaction.response.send_message(message[:1900], ephemeral=True)
+        return
+
     if not interaction.guild:
-        await interaction.response.send_message("This command must be used inside a server.", ephemeral=True)
+        await interaction.response.send_message("Use this command inside a Discord server.", ephemeral=True)
         return
 
     if not interaction.user.guild_permissions.manage_guild:
         await interaction.response.send_message(
-            "You need the **Manage Server** permission to build a blueprint.",
+            "You need the **Manage Server** permission to build a layout.",
             ephemeral=True,
         )
         return
@@ -197,16 +229,20 @@ async def config(
     await interaction.response.defer(ephemeral=True, thinking=True)
     try:
         roles, categories, channels = await build_server(interaction.guild, data)
+        fallback_note = (
+            f"\nThe **{safe_key(theme)}** theme was not available, so I used the default layout."
+            if used_fallback else ""
+        )
         await interaction.followup.send(
-            f"**{data.get('display_name', safe_name)} deployed!**\n"
+            f"**{data.get('display_name', selected_key)} deployed!**\n"
             f"Created {roles} roles, {categories} categories, and {channels} channels.\n"
-            "Existing items were left untouched.",
+            "Existing items were left untouched." + fallback_note,
             ephemeral=True,
         )
     except discord.Forbidden:
         await interaction.followup.send(
-            "Discord denied a creation request. Check that my bot role is above the roles "
-            "it needs to create and that it has Manage Roles and Manage Channels.",
+            "Discord denied a creation request. Check that the bot has Manage Roles and "
+            "Manage Channels, and move its bot role above the roles it needs to create.",
             ephemeral=True,
         )
     except discord.HTTPException as error:
