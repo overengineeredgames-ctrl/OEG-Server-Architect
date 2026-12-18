@@ -105,7 +105,9 @@ async def build_server(guild: discord.Guild, data: dict):
         category_name = category_data["name"]
         category = discord.utils.get(guild.categories, name=category_name)
         if category is None:
-            overwrites = None
+            # discord.py expects a mapping for overwrites; use an empty dict
+            # for public categories instead of None.
+            overwrites = {}
             visible_to = category_data.get("visible_to_roles", [])
             if visible_to:
                 overwrites = {
