@@ -27,6 +27,10 @@
       "name": "FACTION HQ",
       "channels": [
         {
+          "name": "welcome",
+          "topic": "Welcome to the server. Start here for important information."
+        },
+        {
           "name": "announcements",
           "topic": "Official faction announcements."
         },
