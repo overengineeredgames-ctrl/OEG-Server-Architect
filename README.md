@@ -69,3 +69,23 @@ Private categories use the `visible_to_roles` list in a blueprint. Make sure tho
 4. Start it with `python bot.py`.
 
 Never commit the bot token or paste it into source code. Add it only as a private environment variable/secret in the hosting service.
+
+
+## Server management features
+
+The bot also includes six command groups:
+
+- **/manage** — rename text channels, edit channel topics, create text channels, delete text channels with confirmation, and create or rename roles.
+- **/moderation** — warn members, view saved warnings, timeout, kick, ban, and configure a moderation log channel.
+- **/welcome** — configure welcome and goodbye messages and an automatic role for new members. Message placeholders: {user}, {server}, and {member_count}.
+- **/stats** — show server member, role, category, text-channel, and voice-channel counts.
+- **/tickets** — configure a ticket category and optional staff role, post a ticket panel, and close tickets. Ticket opening and closing buttons remain active after a bot restart.
+- **/roles** — post a self-service role menu with up to five roles. The menu expires after 10 minutes.
+
+Settings and warning records are stored in server_settings.json beside the bot code. Keep the hosting service's persistent storage enabled if available, and back up this file. If the file is lost, saved settings and warning history are lost.
+
+### Additional Discord setup
+
+Enable the **Server Members Intent** in the Discord Developer Portal (Bot settings → Privileged Gateway Intents). The bot also needs the relevant Discord permissions for each feature: Manage Channels, Manage Roles, Moderate Members, Kick Members, Ban Members, and View Channel/Send Messages. Its highest role must be above roles it assigns or moderates.
+
+Commands are permission-checked, and destructive channel deletion asks for confirmation. Test new features in a private test server before using them in a live community.
