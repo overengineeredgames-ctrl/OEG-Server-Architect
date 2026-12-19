@@ -86,7 +86,7 @@ Settings and warning records are stored in server_settings.json beside the bot c
 
 ### Additional Discord setup
 
-Enable the **Server Members Intent** in the Discord Developer Portal (Bot settings → Privileged Gateway Intents). The bot also needs the relevant Discord permissions for each feature: Manage Channels, Manage Roles, Moderate Members, Kick Members, Ban Members, and View Channel/Send Messages. Its highest role must be above roles it assigns or moderates.
+Enable the **Server Members Intent** and **Message Content Intent** in the Discord Developer Portal (Bot settings → Privileged Gateway Intents). Message Content Intent is needed for blocked-phrase automod and XP leveling. The bot also needs the relevant Discord permissions for each feature: Manage Channels, Manage Roles, Moderate Members, Kick Members, Ban Members, and View Channel/Send Messages. Its highest role must be above roles it assigns or moderates.
 
 Commands are permission-checked, and destructive channel deletion asks for confirmation. Test new features in a private test server before using them in a live community.
 
