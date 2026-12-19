@@ -8,3 +8,5 @@ server_settings.json
 user_templates.json
 server_backups.json
 advanced_settings.json
+
+advanced_backups.json
