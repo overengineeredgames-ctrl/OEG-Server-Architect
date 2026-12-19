@@ -1,0 +1,97 @@
+{
+  "display_name": "Professional Community Starter",
+  "description": "A simple starting layout for a friendly Discord community. A polished professional presentation with a coordinated business-style color system.",
+  "roles": [
+    {
+      "name": "Administrator",
+      "colour": "1F3A5F",
+      "hoist": true
+    },
+    {
+      "name": "Moderator",
+      "colour": "2F6690",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "3A7CA5",
+      "hoist": true
+    },
+    {
+      "name": "New Member",
+      "colour": "16425B",
+      "hoist": false
+    }
+  ],
+  "categories": [
+    {
+      "name": "INFORMATION",
+      "channels": [
+        {
+          "name": "welcome",
+          "type": "text",
+          "topic": "Welcome to the community."
+        },
+        {
+          "name": "rules",
+          "type": "text",
+          "topic": "Read the server rules here."
+        },
+        {
+          "name": "announcements",
+          "type": "text",
+          "topic": "Official community announcements."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "type": "text",
+          "topic": "The main community chat."
+        },
+        {
+          "name": "introductions",
+          "type": "text",
+          "topic": "Introduce yourself."
+        },
+        {
+          "name": "media",
+          "type": "text",
+          "topic": "Share pictures, clips, and creations."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "General Voice",
+          "type": "voice"
+        },
+        {
+          "name": "Gaming Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF",
+      "channels": [
+        {
+          "name": "staff-chat",
+          "type": "text",
+          "topic": "Private staff discussion."
+        }
+      ],
+      "visible_to_roles": [
+        "Administrator",
+        "Moderator"
+      ]
+    }
+  ],
+  "theme": "professional",
+  "theme_description": "A polished professional presentation with a coordinated business-style color system."
+}
