@@ -1,0 +1,89 @@
+{
+  "display_name": "Politics Roleplay",
+  "description": "A general roleplay community with character setup, in-character spaces, and staff support. A civic and political presentation with formal institutional colors and clear public-facing spaces.",
+  "roles": [
+    {
+      "name": "RP Owner",
+      "colour": "17365D",
+      "hoist": true
+    },
+    {
+      "name": "RP Moderator",
+      "colour": "8B1E3F",
+      "hoist": true
+    },
+    {
+      "name": "Player",
+      "colour": "C49A3A",
+      "hoist": true
+    },
+    {
+      "name": "New Player",
+      "colour": "315B7D"
+    }
+  ],
+  "categories": [
+    {
+      "name": "GETTING STARTED",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the roleplay."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the roleplay rules."
+        },
+        {
+          "name": "announcements",
+          "topic": "Roleplay updates."
+        },
+        {
+          "name": "character-creation",
+          "topic": "Create and submit your character."
+        }
+      ]
+    },
+    {
+      "name": "ROLEPLAY",
+      "channels": [
+        {
+          "name": "in-character",
+          "topic": "Main in-character roleplay."
+        },
+        {
+          "name": "out-of-character",
+          "topic": "Out-of-character chat."
+        },
+        {
+          "name": "story-planning",
+          "topic": "Coordinate storylines."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Roleplay Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF ROOM",
+      "visible_to_roles": [
+        "RP Owner",
+        "RP Moderator"
+      ],
+      "channels": [
+        {
+          "name": "staff-chat",
+          "topic": "Private staff discussion."
+        }
+      ]
+    }
+  ],
+  "theme": "politics",
+  "theme_description": "A civic and political presentation with formal institutional colors and clear public-facing spaces."
+}
