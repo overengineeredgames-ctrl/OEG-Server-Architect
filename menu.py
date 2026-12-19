@@ -1,4 +1,5 @@
 import discord
+from datetime import datetime, timezone
 from discord.ext import commands
 
 SECTIONS = {
@@ -143,10 +144,12 @@ class BuildModal(discord.ui.Modal, title="Choose a server layout"):
         if interaction.user.id != self.owner_id:
             await interaction.response.send_message("This form belongs to another user.", ephemeral=True)
             return
-        from bot import load_blueprint, blueprint_summary
+        import __main__ as running_bot
+        load_blueprint = running_bot.load_blueprint
+        blueprint_summary = running_bot.blueprint_summary
         from templates import take_snapshot, write_store, read_store, BACKUP_FILE, purge_layout
         try:
-            key, blueprint, fallback = load_blueprint(str(self.server_type), str(self.theme))
+            key, blueprint, fallback = load_blueprint(self.server_type.value, self.theme.value)
         except (ValueError, FileNotFoundError, Exception) as error:
             await interaction.response.send_message(f"Couldn't load that layout: {error}", ephemeral=True)
             return
@@ -169,13 +172,12 @@ class BuildModal(discord.ui.Modal, title="Choose a server layout"):
         async def run(after):
             if self.replace:
                 backups = read_store(BACKUP_FILE)
-                backups[str(after.guild.id)] = {"saved_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "snapshot": take_snapshot(after.guild)}
+                backups[str(after.guild.id)] = {"saved_at": datetime.now(timezone.utc).isoformat(), "snapshot": take_snapshot(after.guild)}
                 write_store(BACKUP_FILE, backups)
                 removed = await purge_layout(after.guild)
             else:
                 removed = None
-            from bot import build_server
-            roles, categories, channels, failures = await build_server(after.guild, blueprint)
+            roles, categories, channels, failures = await running_bot.build_server(after.guild, blueprint)
             result = f"**Layout built.** Created {roles} roles, {categories} categories, and {channels} channels."
             if removed:
                 result += f"\nRemoved {removed[0]} channels, {removed[1]} categories, and {removed[2]} roles. Backup saved."
@@ -265,7 +267,7 @@ class SaveTemplateModal(discord.ui.Modal, title="Save this server"):
             return
         from templates import store_template, take_snapshot
         try:
-            store_template(interaction.user.id, str(self.name), take_snapshot(interaction.guild))
+            store_template(interaction.user.id, self.name.value, take_snapshot(interaction.guild))
         except ValueError as error:
             await interaction.response.send_message(str(error), ephemeral=True)
             return
@@ -345,7 +347,7 @@ class RenameTemplateModal(discord.ui.Modal, title="Rename a template"):
         from templates import read_store, write_store, TEMPLATE_FILE
         data = read_store(TEMPLATE_FILE)
         entries = data.get(str(interaction.user.id), {})
-        old, new = str(self.old_name).strip(), str(self.new_name).strip()[:50]
+        old, new = self.old_name.value.strip(), self.new_name.value.strip()[:50]
         if old not in entries:
             await interaction.response.send_message("I couldn't find that template in your account.", ephemeral=True)
         elif not new:
