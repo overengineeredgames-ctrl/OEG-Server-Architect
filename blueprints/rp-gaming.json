@@ -1,0 +1,89 @@
+{
+  "display_name": "Gaming Roleplay",
+  "description": "A general roleplay community with character setup, in-character spaces, and staff support. A gaming-inspired presentation with energetic accent colors and a lively community feel.",
+  "roles": [
+    {
+      "name": "RP Owner",
+      "colour": "00D1B2",
+      "hoist": true
+    },
+    {
+      "name": "RP Moderator",
+      "colour": "8A5CF6",
+      "hoist": true
+    },
+    {
+      "name": "Player",
+      "colour": "F1C40F",
+      "hoist": true
+    },
+    {
+      "name": "New Player",
+      "colour": "3498DB"
+    }
+  ],
+  "categories": [
+    {
+      "name": "GETTING STARTED",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the roleplay."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the roleplay rules."
+        },
+        {
+          "name": "announcements",
+          "topic": "Roleplay updates."
+        },
+        {
+          "name": "character-creation",
+          "topic": "Create and submit your character."
+        }
+      ]
+    },
+    {
+      "name": "ROLEPLAY",
+      "channels": [
+        {
+          "name": "in-character",
+          "topic": "Main in-character roleplay."
+        },
+        {
+          "name": "out-of-character",
+          "topic": "Out-of-character chat."
+        },
+        {
+          "name": "story-planning",
+          "topic": "Coordinate storylines."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Roleplay Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF ROOM",
+      "visible_to_roles": [
+        "RP Owner",
+        "RP Moderator"
+      ],
+      "channels": [
+        {
+          "name": "staff-chat",
+          "topic": "Private staff discussion."
+        }
+      ]
+    }
+  ],
+  "theme": "gaming",
+  "theme_description": "A gaming-inspired presentation with energetic accent colors and a lively community feel."
+}
