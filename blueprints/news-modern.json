@@ -1,0 +1,94 @@
+{
+  "display_name": "Modern News",
+  "description": "A general news community with editorial updates, submissions, and discussion. A clean modern presentation with restrained colors and a streamlined visual identity.",
+  "roles": [
+    {
+      "name": "Owner",
+      "colour": "263238",
+      "hoist": true
+    },
+    {
+      "name": "Editor",
+      "colour": "008C95",
+      "hoist": true
+    },
+    {
+      "name": "Journalist",
+      "colour": "546E7A",
+      "hoist": true
+    },
+    {
+      "name": "Reader",
+      "colour": "26A69A"
+    }
+  ],
+  "categories": [
+    {
+      "name": "THE NEWSROOM",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the server. Start here for important information."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the community rules before participating."
+        },
+        {
+          "name": "announcements",
+          "topic": "Official newsroom announcements."
+        },
+        {
+          "name": "latest-news",
+          "topic": "Published news updates."
+        },
+        {
+          "name": "submissions",
+          "topic": "Submit story ideas and tips."
+        }
+      ]
+    },
+    {
+      "name": "DISCUSSION",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "Discuss the news."
+        },
+        {
+          "name": "story-discussion",
+          "topic": "Discuss published stories."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "News Discussion",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "EDITORIAL STAFF",
+      "visible_to_roles": [
+        "Owner",
+        "Editor",
+        "Journalist"
+      ],
+      "channels": [
+        {
+          "name": "editorial-chat",
+          "topic": "Private newsroom planning."
+        },
+        {
+          "name": "story-planning",
+          "topic": "Plan upcoming coverage."
+        }
+      ]
+    }
+  ],
+  "theme": "modern",
+  "theme_description": "A clean modern presentation with restrained colors and a streamlined visual identity."
+}
