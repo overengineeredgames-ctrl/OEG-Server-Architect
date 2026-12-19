@@ -1,0 +1,93 @@
+{
+  "display_name": "Professional Faction",
+  "description": "A general-purpose faction community with leadership, members, diplomacy, and announcements. A polished professional presentation with a coordinated business-style color system.",
+  "roles": [
+    {
+      "name": "Faction Leader",
+      "colour": "1F3A5F",
+      "hoist": true
+    },
+    {
+      "name": "Officer",
+      "colour": "2F6690",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "3A7CA5",
+      "hoist": true
+    },
+    {
+      "name": "Recruit",
+      "colour": "16425B"
+    }
+  ],
+  "categories": [
+    {
+      "name": "FACTION HQ",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the server. Start here for important information."
+        },
+        {
+          "name": "announcements",
+          "topic": "Official faction announcements."
+        },
+        {
+          "name": "rules",
+          "topic": "Faction rules and expectations."
+        },
+        {
+          "name": "leadership",
+          "topic": "Leadership updates and decisions."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "Faction member chat."
+        },
+        {
+          "name": "operations",
+          "topic": "Coordinate faction activities."
+        },
+        {
+          "name": "diplomacy",
+          "topic": "Alliances and relations with other factions."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Faction Voice",
+          "type": "voice"
+        },
+        {
+          "name": "Leadership Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "LEADERSHIP ONLY",
+      "visible_to_roles": [
+        "Faction Leader",
+        "Officer"
+      ],
+      "channels": [
+        {
+          "name": "officer-chat",
+          "topic": "Private leadership discussion."
+        }
+      ]
+    }
+  ],
+  "theme": "professional",
+  "theme_description": "A polished professional presentation with a coordinated business-style color system."
+}
