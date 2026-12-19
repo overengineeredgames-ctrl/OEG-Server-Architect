@@ -1,0 +1,128 @@
+{
+  "display_name": "Modern Government",
+  "description": "A structured government and civic roleplay server with public institutions, elections, legislation, and private administration. A clean modern presentation with restrained colors and a streamlined visual identity.",
+  "roles": [
+    {
+      "name": "President",
+      "colour": "263238",
+      "hoist": true
+    },
+    {
+      "name": "Minister",
+      "colour": "008C95",
+      "hoist": true
+    },
+    {
+      "name": "Legislator",
+      "colour": "546E7A",
+      "hoist": true
+    },
+    {
+      "name": "Judge",
+      "colour": "26A69A",
+      "hoist": true
+    },
+    {
+      "name": "Citizen",
+      "colour": "78909C",
+      "hoist": true
+    },
+    {
+      "name": "Administrator",
+      "colour": "B0BEC5",
+      "hoist": true,
+      "permissions": {
+        "manage_guild": true,
+        "manage_channels": true,
+        "manage_roles": true
+      }
+    }
+  ],
+  "categories": [
+    {
+      "name": "PUBLIC INFORMATION",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the government community."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the laws and community rules."
+        },
+        {
+          "name": "announcements",
+          "topic": "Official government announcements."
+        }
+      ]
+    },
+    {
+      "name": "GOVERNMENT",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "General civic discussion."
+        },
+        {
+          "name": "legislation",
+          "topic": "Proposed and active legislation."
+        },
+        {
+          "name": "public-records",
+          "topic": "Public government records and decisions."
+        },
+        {
+          "name": "elections",
+          "topic": "Election notices, candidates, and results."
+        }
+      ]
+    },
+    {
+      "name": "PUBLIC FORUM",
+      "channels": [
+        {
+          "name": "citizen-questions",
+          "topic": "Ask questions of public officials."
+        },
+        {
+          "name": "debates",
+          "topic": "Discuss policies respectfully."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Public Chamber",
+          "type": "voice"
+        },
+        {
+          "name": "Town Hall",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "OFFICIALS ONLY",
+      "visible_to_roles": [
+        "President",
+        "Minister",
+        "Legislator",
+        "Administrator"
+      ],
+      "channels": [
+        {
+          "name": "cabinet-room",
+          "topic": "Private executive coordination."
+        },
+        {
+          "name": "official-chat",
+          "topic": "Private discussion for authorized officials."
+        }
+      ]
+    }
+  ],
+  "theme": "modern",
+  "theme_description": "A clean modern presentation with restrained colors and a streamlined visual identity."
+}
