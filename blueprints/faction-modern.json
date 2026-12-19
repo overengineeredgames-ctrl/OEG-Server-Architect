@@ -1,0 +1,93 @@
+{
+  "display_name": "Modern Faction",
+  "description": "A general-purpose faction community with leadership, members, diplomacy, and announcements. A clean modern presentation with restrained colors and a streamlined visual identity.",
+  "roles": [
+    {
+      "name": "Faction Leader",
+      "colour": "263238",
+      "hoist": true
+    },
+    {
+      "name": "Officer",
+      "colour": "008C95",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "546E7A",
+      "hoist": true
+    },
+    {
+      "name": "Recruit",
+      "colour": "26A69A"
+    }
+  ],
+  "categories": [
+    {
+      "name": "FACTION HQ",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the server. Start here for important information."
+        },
+        {
+          "name": "announcements",
+          "topic": "Official faction announcements."
+        },
+        {
+          "name": "rules",
+          "topic": "Faction rules and expectations."
+        },
+        {
+          "name": "leadership",
+          "topic": "Leadership updates and decisions."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "Faction member chat."
+        },
+        {
+          "name": "operations",
+          "topic": "Coordinate faction activities."
+        },
+        {
+          "name": "diplomacy",
+          "topic": "Alliances and relations with other factions."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Faction Voice",
+          "type": "voice"
+        },
+        {
+          "name": "Leadership Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "LEADERSHIP ONLY",
+      "visible_to_roles": [
+        "Faction Leader",
+        "Officer"
+      ],
+      "channels": [
+        {
+          "name": "officer-chat",
+          "topic": "Private leadership discussion."
+        }
+      ]
+    }
+  ],
+  "theme": "modern",
+  "theme_description": "A clean modern presentation with restrained colors and a streamlined visual identity."
+}
