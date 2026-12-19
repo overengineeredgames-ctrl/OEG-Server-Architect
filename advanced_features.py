@@ -94,27 +94,33 @@ async def repair(interaction: discord.Interaction):
 @protection.command(name="backup", description="Save a structural backup of this server.")
 @app_commands.checks.has_permissions(manage_guild=True)
 async def backup(interaction: discord.Interaction):
-    from templates import take_snapshot, read_store, write_store, BACKUP_FILE
+    from templates import take_snapshot
+    backup_file = Path(__file__).parent / "advanced_backups.json"
+    try:
+        store = json.loads(backup_file.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        store = {}
     await interaction.response.defer(ephemeral=True, thinking=True)
-    store = read_store(BACKUP_FILE)
-    history = store.setdefault(str(interaction.guild.id), {})
-    # Keep a small rolling history in a separate per-guild list.
-    records = history if isinstance(history, list) else ([history] if history else [])
+    records = store.setdefault(str(interaction.guild.id), [])
     records.append({"saved_at": discord.utils.utcnow().isoformat(), "snapshot": take_snapshot(interaction.guild)})
-    records = records[-5:]
-    store[str(interaction.guild.id)] = records
-    write_store(BACKUP_FILE, store)
+    store[str(interaction.guild.id)] = records[-5:]
+    temp = backup_file.with_suffix(".tmp")
+    temp.write_text(json.dumps(store, indent=2), encoding="utf-8")
+    temp.replace(backup_file)
     await interaction.followup.send(f"Saved structural backup #{len(records)}. The latest five backups are retained. Messages and member data are not included.", ephemeral=True)
 
 
 @protection.command(name="restore", description="Restore the latest structural backup additively.")
 @app_commands.checks.has_permissions(manage_guild=True)
 async def restore(interaction: discord.Interaction):
-    from templates import apply_snapshot, read_store, BACKUP_FILE
-    store = read_store(BACKUP_FILE)
+    from templates import apply_snapshot
+    backup_file = Path(__file__).parent / "advanced_backups.json"
+    try:
+        store = json.loads(backup_file.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        store = {}
     entry = store.get(str(interaction.guild.id))
-    if isinstance(entry, list):
-        entry = entry[-1] if entry else None
+    entry = entry[-1] if isinstance(entry, list) and entry else None
     if not entry or not entry.get("snapshot"):
         await interaction.response.send_message("No structural backup found.", ephemeral=True)
         return
@@ -189,7 +195,7 @@ architecture = app_commands.Group(name="architect", description="Advanced channe
     app_commands.Choice(name="Reset override", value="reset"),
 ])
 @app_commands.checks.has_permissions(manage_channels=True, manage_roles=True)
-async def permission(interaction: discord.Interaction, channel: discord.abc.GuildChannel, role: discord.Role, permission: str, mode: app_commands.Choice[str]):
+async def permission(interaction: discord.Interaction, channel: discord.TextChannel, role: discord.Role, permission: str, mode: app_commands.Choice[str]):
     permission = permission.strip().lower()
     valid = set(discord.Permissions.VALID_FLAGS)
     if permission not in valid:
@@ -315,8 +321,138 @@ async def giveaway_draw(interaction: discord.Interaction, message_id: str):
     await interaction.response.send_message(f"🎉 Giveaway winner: {winner.mention}!", ephemeral=False)
 
 
+
+
+# Channel templates (Phase 2)
+@architecture.command(name="save-channel", description="Save a text channel's topic and settings as a reusable template.")
+@app_commands.checks.has_permissions(manage_channels=True)
+async def save_channel(interaction: discord.Interaction, channel: discord.TextChannel, name: str):
+    name = name.strip()[:40]
+    if not name:
+        await interaction.response.send_message("Enter a template name.", ephemeral=True)
+        return
+    data = load_data()
+    cfg = guild_data(data, interaction.guild.id).setdefault("channel_templates", {})
+    cfg[name] = {"topic": channel.topic, "slowmode": channel.slowmode_delay, "nsfw": channel.nsfw}
+    save_data(data)
+    await interaction.response.send_message(f"Saved #{channel.name} as channel template **{name}**.", ephemeral=True)
+
+
+@architecture.command(name="apply-channel", description="Create a text channel from one of your saved channel templates.")
+@app_commands.checks.has_permissions(manage_channels=True)
+async def apply_channel(interaction: discord.Interaction, name: str, channel_name: str, category: discord.CategoryChannel = None):
+    cfg = load_data().get(str(interaction.guild.id), {}).get("channel_templates", {})
+    template = cfg.get(name)
+    if not template:
+        await interaction.response.send_message("Channel template not found. Save one with /architect save-channel.", ephemeral=True)
+        return
+    channel = await interaction.guild.create_text_channel(
+        channel_name[:90],
+        category=category,
+        topic=template.get("topic"),
+        slowmode_delay=template.get("slowmode", 0),
+        nsfw=template.get("nsfw", False),
+        reason=f"Channel template {name} applied by {interaction.user}",
+    )
+    await interaction.response.send_message(f"Created {channel.mention} from **{name}**.", ephemeral=True)
+
+
+# Basic automoderation (Phase 3)
+automod = app_commands.Group(name="automod", description="Configure simple blocked-word moderation.")
+
+
+@automod.command(name="add-word", description="Add a word or phrase that should be removed from messages.")
+@app_commands.checks.has_permissions(manage_guild=True)
+async def automod_add_word(interaction: discord.Interaction, word_or_phrase: str):
+    value = word_or_phrase.casefold().strip()[:80]
+    if len(value) < 2:
+        await interaction.response.send_message("Enter at least two characters.", ephemeral=True)
+        return
+    data = load_data()
+    words = guild_data(data, interaction.guild.id).setdefault("blocked_phrases", [])
+    if value not in words:
+        words.append(value)
+    save_data(data)
+    await interaction.response.send_message(f"Added **{value}** to the blocked phrase list.", ephemeral=True)
+
+
+@automod.command(name="remove-word", description="Remove a blocked word or phrase.")
+@app_commands.checks.has_permissions(manage_guild=True)
+async def automod_remove_word(interaction: discord.Interaction, word_or_phrase: str):
+    data = load_data()
+    cfg = guild_data(data, interaction.guild.id)
+    value = word_or_phrase.casefold().strip()
+    words = cfg.setdefault("blocked_phrases", [])
+    if value not in words:
+        await interaction.response.send_message("That phrase is not in the list.", ephemeral=True)
+        return
+    words.remove(value)
+    save_data(data)
+    await interaction.response.send_message(f"Removed **{value}**.", ephemeral=True)
+
+
+@automod.command(name="status", description="Show the blocked phrase list.")
+@app_commands.checks.has_permissions(manage_guild=True)
+async def automod_status(interaction: discord.Interaction):
+    words = load_data().get(str(interaction.guild.id), {}).get("blocked_phrases", [])
+    await interaction.response.send_message("Blocked phrases: " + (", ".join(words[:30]) if words else "none"), ephemeral=True)
+
+
+@community.command(name="level", description="Show your current community level and XP.")
+async def level(interaction: discord.Interaction, member: discord.Member = None):
+    target = member or interaction.user
+    xp = load_data().get(str(interaction.guild.id), {}).get("xp", {}).get(str(target.id), 0)
+    current_level = int((xp / 100) ** 0.5)
+    next_level_xp = ((current_level + 1) ** 2) * 100
+    await interaction.response.send_message(f"**{target.display_name}** — Level {current_level} • {xp} XP • {next_level_xp - xp} XP to next level.", ephemeral=True)
+
+
+@community.command(name="leaderboard", description="Show the top ten members by XP.")
+async def leaderboard(interaction: discord.Interaction):
+    records = load_data().get(str(interaction.guild.id), {}).get("xp", {})
+    top = sorted(records.items(), key=lambda item: item[1], reverse=True)[:10]
+    if not top:
+        await interaction.response.send_message("No XP has been earned yet.", ephemeral=True)
+        return
+    lines = []
+    for index, (user_id, xp) in enumerate(top, 1):
+        member = interaction.guild.get_member(int(user_id))
+        label = member.display_name if member else f"Former member ({user_id})"
+        lines.append(f"{index}. **{label}** — Level {int((xp / 100) ** 0.5)} ({xp} XP)")
+    await interaction.response.send_message("**Community leaderboard**\n" + "\n".join(lines), ephemeral=True)
+
+
+async def on_message(message: discord.Message):
+    if not message.guild or message.author.bot:
+        return
+    data = load_data()
+    cfg = guild_data(data, message.guild.id)
+    content = message.content.casefold()
+    blocked = cfg.get("blocked_phrases", [])
+    matched = next((phrase for phrase in blocked if phrase and phrase in content), None)
+    if matched:
+        try:
+            await message.delete()
+            await message.channel.send(f"{message.author.mention}, that message was removed by automod.", delete_after=6)
+        except (discord.Forbidden, discord.HTTPException):
+            log.warning("Automod could not remove a blocked message in guild %s", message.guild.id)
+        return
+    # Award at most one XP point every 60 seconds per member.
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc).timestamp()
+    cooldowns = cfg.setdefault("xp_cooldowns", {})
+    last = cooldowns.get(str(message.author.id), 0)
+    if now - last < 60 or len(message.content.strip()) < 5:
+        return
+    xp = cfg.setdefault("xp", {})
+    xp[str(message.author.id)] = xp.get(str(message.author.id), 0) + random.randint(10, 20)
+    cooldowns[str(message.author.id)] = now
+    save_data(data)
+
+
 # Persistent verify button
 def register_advanced_commands(bot):
-    for group in (protection, architecture, community):
+    for group in (protection, architecture, community, automod):
         bot.tree.add_command(group)
     bot.add_view(VerifyView())
+    bot.add_listener(on_message, 'on_message')
