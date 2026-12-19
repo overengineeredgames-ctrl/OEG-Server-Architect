@@ -89,3 +89,22 @@ Settings and warning records are stored in server_settings.json beside the bot c
 Enable the **Server Members Intent** in the Discord Developer Portal (Bot settings → Privileged Gateway Intents). The bot also needs the relevant Discord permissions for each feature: Manage Channels, Manage Roles, Moderate Members, Kick Members, Ban Members, and View Channel/Send Messages. Its highest role must be above roles it assigns or moderates.
 
 Commands are permission-checked, and destructive channel deletion asks for confirmation. Test new features in a private test server before using them in a live community.
+
+
+## Personal templates and server swaps
+
+- **/temp copy name** — Save the current server structure to the invoking user's personal template library.
+- **/temp paste name** — Add a saved template to the current server without deleting existing items.
+- **/temp purge name** — Confirm a full replacement. The bot saves a pre-purge backup, removes manageable channels/categories/roles, then deploys the template.
+- **/temp list**, **/temp info**, **/temp rename**, and **/temp delete** — Manage personal templates.
+- **/swap quickset** — Create a basic server with Owner, Administrator, Moderator and Member roles; INFORMATION, COMMUNITY and VOICE categories; and a starter ruleset in #rules.
+- **/swap quickset replace:true** — Confirm, back up and replace the existing manageable server layout with Quickset.
+- **/swap template name** — Deploy a personal template without deleting existing items.
+
+Templates store role settings, category/channel structure, topics, selected channel settings and role-based permission overwrites. They do not copy members, messages, message history, or member-specific channel overwrites. When pasting into another server, role permissions are recreated by role name; role hierarchy positions may need manual adjustment. Existing matching roles, categories and channels are reused rather than overwritten.
+
+The bot stores personal templates in `user_templates.json` and pre-replacement backups in `server_backups.json`, beside the bot code. These files must be on persistent host storage. Backups are saved automatically before `/temp purge` and `/swap quickset replace:true`; they are not a complete message backup.
+
+### Developer access bypass
+
+Set `OEG_OWNER_IDS` in the hosting environment to a comma-separated list of trusted Discord user IDs. Those accounts bypass the initial three-template free limit. Do not put Discord bot tokens or other secrets in source code.
