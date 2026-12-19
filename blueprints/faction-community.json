@@ -1,0 +1,93 @@
+{
+  "display_name": "Community Faction",
+  "description": "A general-purpose faction community with leadership, members, diplomacy, and announcements. A welcoming community presentation with friendly colors and approachable spaces.",
+  "roles": [
+    {
+      "name": "Faction Leader",
+      "colour": "2E7D32",
+      "hoist": true
+    },
+    {
+      "name": "Officer",
+      "colour": "EF6C00",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "00897B",
+      "hoist": true
+    },
+    {
+      "name": "Recruit",
+      "colour": "558B2F"
+    }
+  ],
+  "categories": [
+    {
+      "name": "FACTION HQ",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the server. Start here for important information."
+        },
+        {
+          "name": "announcements",
+          "topic": "Official faction announcements."
+        },
+        {
+          "name": "rules",
+          "topic": "Faction rules and expectations."
+        },
+        {
+          "name": "leadership",
+          "topic": "Leadership updates and decisions."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "Faction member chat."
+        },
+        {
+          "name": "operations",
+          "topic": "Coordinate faction activities."
+        },
+        {
+          "name": "diplomacy",
+          "topic": "Alliances and relations with other factions."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Faction Voice",
+          "type": "voice"
+        },
+        {
+          "name": "Leadership Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "LEADERSHIP ONLY",
+      "visible_to_roles": [
+        "Faction Leader",
+        "Officer"
+      ],
+      "channels": [
+        {
+          "name": "officer-chat",
+          "topic": "Private leadership discussion."
+        }
+      ]
+    }
+  ],
+  "theme": "community",
+  "theme_description": "A welcoming community presentation with friendly colors and approachable spaces."
+}
