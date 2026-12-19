@@ -1,0 +1,97 @@
+{
+  "display_name": "Politics Community Starter",
+  "description": "A simple starting layout for a friendly Discord community. A civic and political presentation with formal institutional colors and clear public-facing spaces.",
+  "roles": [
+    {
+      "name": "Administrator",
+      "colour": "17365D",
+      "hoist": true
+    },
+    {
+      "name": "Moderator",
+      "colour": "8B1E3F",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "C49A3A",
+      "hoist": true
+    },
+    {
+      "name": "New Member",
+      "colour": "315B7D",
+      "hoist": false
+    }
+  ],
+  "categories": [
+    {
+      "name": "INFORMATION",
+      "channels": [
+        {
+          "name": "welcome",
+          "type": "text",
+          "topic": "Welcome to the community."
+        },
+        {
+          "name": "rules",
+          "type": "text",
+          "topic": "Read the server rules here."
+        },
+        {
+          "name": "announcements",
+          "type": "text",
+          "topic": "Official community announcements."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "type": "text",
+          "topic": "The main community chat."
+        },
+        {
+          "name": "introductions",
+          "type": "text",
+          "topic": "Introduce yourself."
+        },
+        {
+          "name": "media",
+          "type": "text",
+          "topic": "Share pictures, clips, and creations."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "General Voice",
+          "type": "voice"
+        },
+        {
+          "name": "Gaming Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF",
+      "channels": [
+        {
+          "name": "staff-chat",
+          "type": "text",
+          "topic": "Private staff discussion."
+        }
+      ],
+      "visible_to_roles": [
+        "Administrator",
+        "Moderator"
+      ]
+    }
+  ],
+  "theme": "politics",
+  "theme_description": "A civic and political presentation with formal institutional colors and clear public-facing spaces."
+}
