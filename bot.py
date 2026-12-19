@@ -15,7 +15,8 @@ BLUEPRINT_DIR = Path(__file__).parent / "blueprints"
 BLUEPRINT_DIR.mkdir(exist_ok=True)
 
 intents = discord.Intents.default()
-intents.members = True  # Required for automatic welcome messages and member statistics.
+intents.members = True  # Required for welcome messages, verification and member features.
+intents.message_content = True  # Required for blocked-phrase moderation and XP leveling.
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 from features import register_feature_commands
