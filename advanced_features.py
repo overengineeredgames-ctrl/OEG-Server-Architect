@@ -251,10 +251,10 @@ async def suggestions_channel(interaction: discord.Interaction, channel: discord
     await interaction.response.send_message(f"Suggestions will be posted in {channel.mention}.", ephemeral=True)
 
 
-@community.command(name="poll", description="Create a simple yes/no poll.")
+@community.command(name="poll", description="Create a simple yes/no poll with a suggested voting window.")
 async def poll(interaction: discord.Interaction, question: str, duration_minutes: app_commands.Range[int, 1, 10080] = 60):
     embed = discord.Embed(title="Community poll", description=question[:1800], colour=discord.Colour.blurple())
-    embed.set_footer(text=f"Closes in {duration_minutes} minutes")
+    embed.set_footer(text=f"Suggested voting window: {duration_minutes} minutes • Manual close")
     msg = await interaction.channel.send(embed=embed)
     await msg.add_reaction("👍")
     await msg.add_reaction("👎")
@@ -295,7 +295,7 @@ async def giveaway(interaction: discord.Interaction, prize: str, duration_minute
         await interaction.response.send_message("You need Manage Server to start a giveaway.", ephemeral=True)
         return
     embed = discord.Embed(title="🎉 Giveaway", description=f"Prize: **{prize[:200]}**\nReact with 🎉 to enter!", colour=discord.Colour.gold())
-    embed.set_footer(text=f"Ends in {duration_minutes} minutes")
+    embed.set_footer(text=f"Entry window: {duration_minutes} minutes • Draw manually")
     message = await interaction.channel.send(embed=embed)
     await message.add_reaction("🎉")
     await interaction.response.send_message(f"Giveaway started: {message.jump_url}. When it ends, use /community giveaway-draw.", ephemeral=True)
