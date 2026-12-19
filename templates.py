@@ -296,9 +296,13 @@ temp = app_commands.Group(name="temp", description="Save and deploy your persona
 
 @temp.command(name="copy", description="Save this server's structure to your personal templates.")
 @app_commands.checks.has_permissions(manage_guild=True)
-async def temp_copy(interaction: discord.Interaction, name: app_commands.Range[str, 1, 50]):
+async def temp_copy(interaction: discord.Interaction, name: str):
     if not interaction.guild:
         await interaction.response.send_message("Use this command inside a server.", ephemeral=True)
+        return
+    name = name.strip()[:50]
+    if not name:
+        await interaction.response.send_message("Template name cannot be empty.", ephemeral=True)
         return
     try:
         store_template(interaction.user.id, name, take_snapshot(interaction.guild))
@@ -373,11 +377,15 @@ async def temp_delete(interaction: discord.Interaction, name: str):
 
 
 @temp.command(name="rename", description="Rename one of your saved templates.")
-async def temp_rename(interaction: discord.Interaction, old_name: str, new_name: app_commands.Range[str, 1, 50]):
+async def temp_rename(interaction: discord.Interaction, old_name: str, new_name: str):
     data = read_store(TEMPLATE_FILE)
     entries = data.get(str(interaction.user.id), {})
     if old_name not in entries:
         await interaction.response.send_message("Template not found.", ephemeral=True)
+        return
+    new_name = new_name.strip()[:50]
+    if not new_name:
+        await interaction.response.send_message("New template name cannot be empty.", ephemeral=True)
         return
     if new_name in entries:
         await interaction.response.send_message("A template with that name already exists.", ephemeral=True)
@@ -385,6 +393,24 @@ async def temp_rename(interaction: discord.Interaction, old_name: str, new_name:
     entries[new_name] = entries.pop(old_name)
     write_store(TEMPLATE_FILE, data)
     await interaction.response.send_message(f"Renamed **{old_name}** to **{new_name}**.", ephemeral=True)
+
+
+@temp.command(name="restore-backup", description="Restore the most recent automatic pre-purge backup into this server.")
+@app_commands.checks.has_permissions(manage_guild=True)
+async def temp_restore_backup(interaction: discord.Interaction):
+    if not interaction.guild:
+        await interaction.response.send_message("Use this command inside a server.", ephemeral=True)
+        return
+    backup = read_store(BACKUP_FILE).get(str(interaction.guild.id))
+    if not backup or not backup.get("snapshot"):
+        await interaction.response.send_message("No automatic backup was found for this server.", ephemeral=True)
+        return
+    await interaction.response.defer(ephemeral=True, thinking=True)
+    roles, categories, channels, failures = await apply_snapshot(interaction.guild, backup["snapshot"])
+    message = f"**Backup restored additively.** Created {roles} roles, {categories} categories and {channels} channels. Existing items were left in place."
+    if failures:
+        message += "\n\n**Issues:**\n" + "\n".join(f"• {item}" for item in failures[:8])
+    await interaction.followup.send(message[:1900], ephemeral=True)
 
 
 swap = app_commands.Group(name="swap", description="Quickly transform this server using OEG layouts.")
@@ -488,6 +514,65 @@ async def swap_template(interaction: discord.Interaction, name: str):
         return
     await interaction.response.defer(ephemeral=True, thinking=True)
     await deploy_template(interaction, name, purge=False)
+
+
+@swap.command(name="config", description="Replace this server with a selected server type and theme.")
+@app_commands.describe(server_type="Choose the new server type", theme="Optional theme")
+@app_commands.choices(server_type=[
+    app_commands.Choice(name="Business", value="business"),
+    app_commands.Choice(name="Community", value="community"),
+    app_commands.Choice(name="Faction", value="faction"),
+    app_commands.Choice(name="Gaming", value="gaming"),
+    app_commands.Choice(name="Government", value="government"),
+    app_commands.Choice(name="News", value="news"),
+    app_commands.Choice(name="Roleplay (RP)", value="rp"),
+    app_commands.Choice(name="Starter Community", value="starter"),
+    app_commands.Choice(name="Support", value="support"),
+], theme=[
+    app_commands.Choice(name="Gaming", value="gaming"),
+    app_commands.Choice(name="Politics", value="politics"),
+    app_commands.Choice(name="Modern", value="modern"),
+    app_commands.Choice(name="Professional", value="professional"),
+    app_commands.Choice(name="Community", value="community"),
+])
+@app_commands.checks.has_permissions(manage_guild=True)
+async def swap_config(interaction: discord.Interaction, server_type: str, theme: str = None):
+    if not interaction.guild:
+        await interaction.response.send_message("Use this command inside a server.", ephemeral=True)
+        return
+    from bot import load_blueprint, blueprint_summary, build_server
+    try:
+        selected_key, blueprint, fallback = load_blueprint(server_type, theme or "")
+    except (ValueError, FileNotFoundError, json.JSONDecodeError) as error:
+        await interaction.response.send_message(str(error), ephemeral=True)
+        return
+    summary = blueprint_summary(selected_key, blueprint)
+    if len(summary) > 1200:
+        summary = summary[:1180] + "\n…"
+    warning = (
+        f"**Swap this server to {blueprint.get('display_name', selected_key)}?**\n"
+        f"{summary}\n\n"
+        "The bot will save a backup, then delete manageable channels, categories and custom roles before building the selected layout. "
+        "Messages in deleted channels will be lost. The @everyone role, managed roles and roles the bot cannot manage are preserved."
+    )
+    if fallback:
+        warning += "\n\nThe selected theme is unavailable; the default type layout will be used."
+    async def run(interaction_after_confirm):
+        backups = read_store(BACKUP_FILE)
+        backups[str(interaction.guild.id)] = {
+            "saved_at": datetime.now(timezone.utc).isoformat(),
+            "snapshot": take_snapshot(interaction.guild),
+        }
+        write_store(BACKUP_FILE, backups)
+        await interaction_after_confirm.followup.send("Backup saved. Replacing the server layout…", ephemeral=True)
+        removed = await purge_layout(interaction.guild)
+        roles, categories, channels, failures = await build_server(interaction.guild, blueprint)
+        message = f"**Swap complete.** Created {roles} roles, {categories} categories and {channels} channels. A pre-swap backup was saved."
+        all_failures = removed[3] + failures
+        if all_failures:
+            message += "\n\n**Issues:**\n" + "\n".join(f"• {item}" for item in all_failures[:8])
+        await interaction_after_confirm.followup.send(message[:1900], ephemeral=True)
+    await interaction.response.send_message(warning[:1900], view=ConfirmAction(interaction.user.id, run, "Server swap"), ephemeral=True)
 
 
 def register_template_commands(bot):
