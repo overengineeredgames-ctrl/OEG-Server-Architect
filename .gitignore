@@ -3,3 +3,7 @@ __pycache__/
 .env
 .venv/
 venv/
+
+server_settings.json
+user_templates.json
+server_backups.json
