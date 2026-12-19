@@ -576,5 +576,6 @@ async def swap_config(interaction: discord.Interaction, server_type: str, theme:
 
 
 def register_template_commands(bot):
-    bot.tree.add_command(temp)
-    bot.tree.add_command(swap)
+    # Template and swap actions are now exposed through the private /menu interface.
+    # Keep the legacy groups defined for compatibility with helper logic, but do not register them.
+    return
