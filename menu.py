@@ -133,10 +133,11 @@ class BuildModal(discord.ui.Modal, title="Choose a server layout"):
     server_type = discord.ui.TextInput(label="Server type", placeholder="gaming, business, faction, government...", max_length=20)
     theme = discord.ui.TextInput(label="Theme (optional)", placeholder="gaming, politics, modern, professional, community", required=False, max_length=20)
 
-    def __init__(self, owner_id, replace=False):
+    def __init__(self, owner_id, replace=False, preview=False):
         super().__init__()
         self.owner_id = owner_id
         self.replace = replace
+        self.preview = preview
 
     async def on_submit(self, interaction):
         if interaction.user.id != self.owner_id:
@@ -150,6 +151,12 @@ class BuildModal(discord.ui.Modal, title="Choose a server layout"):
             await interaction.response.send_message(f"Couldn't load that layout: {error}", ephemeral=True)
             return
         summary = blueprint_summary(key, blueprint)
+        if self.preview:
+            await interaction.response.send_message(summary[:1900], ephemeral=True)
+            return
+        if not can_manage(interaction):
+            await interaction.response.send_message("You need Manage Server permission to build or replace a layout.", ephemeral=True)
+            return
         if len(summary) > 1300:
             summary = summary[:1280] + "\n…"
         warning = f"**{blueprint.get('display_name', key)}**\n{summary}\n\n"
@@ -210,11 +217,11 @@ class SetupActionSelect(discord.ui.Select):
     async def callback(self, interaction):
         action = self.values[0]
         if action == "preview":
-            await interaction.response.send_modal(BuildModal(self.view.owner_id, replace=False))
+            await interaction.response.send_modal(BuildModal(self.view.owner_id, replace=False, preview=True))
         elif action == "build":
-            await interaction.response.send_modal(BuildModal(self.view.owner_id, replace=False))
+            await interaction.response.send_modal(BuildModal(self.view.owner_id, replace=False, preview=False))
         elif action == "replace":
-            await interaction.response.send_modal(BuildModal(self.view.owner_id, replace=True))
+            await interaction.response.send_modal(BuildModal(self.view.owner_id, replace=True, preview=False))
         elif action in ("quickset", "quickset_replace"):
             if not can_manage(interaction):
                 await interaction.response.send_message("You need Manage Server permission.", ephemeral=True)
@@ -381,7 +388,6 @@ class TemplateActionSelect(discord.ui.Select):
                 await interaction.response.send_message("No automatic backup was found for this server.", ephemeral=True)
                 return
             async def run(after):
-                await after.response.defer(ephemeral=True, thinking=True)
                 roles, categories, channels, failures = await apply_snapshot(after.guild, backup["snapshot"])
                 msg = f"Backup restored additively. Created {roles} roles, {categories} categories, and {channels} channels. Existing items were left in place."
                 if failures:
