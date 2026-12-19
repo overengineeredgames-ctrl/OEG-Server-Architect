@@ -8,7 +8,7 @@ A Discord server layout builder by Overengineered Games.
 
 - **Action** — List server types and themes, preview a layout, or build a server.
 - **Type** — Choose a server type from the dropdown.
-- **Theme** — Optional dropdown. If that type/theme combination is not available, the bot uses the type's default layout and says so.
+- **Theme** — Optional dropdown. Every listed type can be combined with every listed theme; all 45 themed combinations have dedicated blueprints.
 
 Examples:
 - `/config action:Preview layout type:Faction`
@@ -40,7 +40,7 @@ Privately asks for confirmation, then deletes channels, categories, and custom r
 - Professional
 - Community
 
-Not every theme is available for every type. Unsupported combinations fall back to that type's default blueprint.
+Every theme is available for every type: 9 server types × 5 themes = **45 dedicated themed blueprints**, plus 9 unthemed base layouts. Existing hand-crafted themed layouts were preserved. Newly completed combinations inherit the type's full structure and receive the selected theme's coordinated role-color palette and theme metadata.
 
 ## Blueprint features
 
