@@ -1,0 +1,125 @@
+{
+  "display_name": "Gaming Gaming",
+  "description": "A gaming community for finding teammates, sharing clips, organizing events, and discussing games. A gaming-inspired presentation with energetic accent colors and a lively community feel.",
+  "roles": [
+    {
+      "name": "Server Owner",
+      "colour": "00D1B2",
+      "hoist": true,
+      "permissions": {
+        "manage_guild": true,
+        "manage_channels": true,
+        "manage_roles": true
+      }
+    },
+    {
+      "name": "Moderator",
+      "colour": "8A5CF6",
+      "hoist": true,
+      "permissions": {
+        "manage_messages": true,
+        "kick_members": true,
+        "moderate_members": true
+      }
+    },
+    {
+      "name": "Event Host",
+      "colour": "F1C40F",
+      "hoist": true
+    },
+    {
+      "name": "Gamer",
+      "colour": "3498DB",
+      "hoist": true
+    },
+    {
+      "name": "New Player",
+      "colour": "E84393"
+    }
+  ],
+  "categories": [
+    {
+      "name": "START HERE",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the gaming community."
+        },
+        {
+          "name": "rules",
+          "topic": "Community and gaming rules."
+        },
+        {
+          "name": "announcements",
+          "topic": "Server updates and gaming news."
+        }
+      ]
+    },
+    {
+      "name": "GAMING",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "General gaming chat."
+        },
+        {
+          "name": "looking-for-group",
+          "topic": "Find people to play with."
+        },
+        {
+          "name": "game-chat",
+          "topic": "Discuss your favorite games."
+        },
+        {
+          "name": "clips-and-screenshots",
+          "topic": "Share gameplay clips and screenshots."
+        }
+      ]
+    },
+    {
+      "name": "EVENTS",
+      "channels": [
+        {
+          "name": "events",
+          "topic": "Gaming nights and tournaments."
+        },
+        {
+          "name": "tournament-chat",
+          "topic": "Discuss tournaments and matches."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Gaming Lounge",
+          "type": "voice"
+        },
+        {
+          "name": "Squad One",
+          "type": "voice"
+        },
+        {
+          "name": "Squad Two",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF",
+      "visible_to_roles": [
+        "Server Owner",
+        "Moderator"
+      ],
+      "channels": [
+        {
+          "name": "staff-chat",
+          "topic": "Private staff discussion."
+        }
+      ]
+    }
+  ],
+  "theme": "gaming",
+  "theme_description": "A gaming-inspired presentation with energetic accent colors and a lively community feel."
+}
