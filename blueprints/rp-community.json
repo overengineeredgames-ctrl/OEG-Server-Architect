@@ -1,0 +1,89 @@
+{
+  "display_name": "Community Roleplay",
+  "description": "A general roleplay community with character setup, in-character spaces, and staff support. A welcoming community presentation with friendly colors and approachable spaces.",
+  "roles": [
+    {
+      "name": "RP Owner",
+      "colour": "2E7D32",
+      "hoist": true
+    },
+    {
+      "name": "RP Moderator",
+      "colour": "EF6C00",
+      "hoist": true
+    },
+    {
+      "name": "Player",
+      "colour": "00897B",
+      "hoist": true
+    },
+    {
+      "name": "New Player",
+      "colour": "558B2F"
+    }
+  ],
+  "categories": [
+    {
+      "name": "GETTING STARTED",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to the roleplay."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the roleplay rules."
+        },
+        {
+          "name": "announcements",
+          "topic": "Roleplay updates."
+        },
+        {
+          "name": "character-creation",
+          "topic": "Create and submit your character."
+        }
+      ]
+    },
+    {
+      "name": "ROLEPLAY",
+      "channels": [
+        {
+          "name": "in-character",
+          "topic": "Main in-character roleplay."
+        },
+        {
+          "name": "out-of-character",
+          "topic": "Out-of-character chat."
+        },
+        {
+          "name": "story-planning",
+          "topic": "Coordinate storylines."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Roleplay Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF ROOM",
+      "visible_to_roles": [
+        "RP Owner",
+        "RP Moderator"
+      ],
+      "channels": [
+        {
+          "name": "staff-chat",
+          "topic": "Private staff discussion."
+        }
+      ]
+    }
+  ],
+  "theme": "community",
+  "theme_description": "A welcoming community presentation with friendly colors and approachable spaces."
+}
