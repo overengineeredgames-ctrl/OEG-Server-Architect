@@ -86,7 +86,7 @@ Settings and warning records are stored in server_settings.json beside the bot c
 
 ### Additional Discord setup
 
-Enable the **Server Members Intent** and **Message Content Intent** in the Discord Developer Portal (Bot settings → Privileged Gateway Intents). Message Content Intent is needed for blocked-phrase automod and XP leveling. The bot also needs the relevant Discord permissions for each feature: Manage Channels, Manage Roles, Moderate Members, Kick Members, Ban Members, and View Channel/Send Messages. Its highest role must be above roles it assigns or moderates.
+Enable the **Server Members Intent** and **Message Content Intent** in the Discord Developer Portal (Bot settings → Privileged Gateway Intents). Message Content Intent is needed for blocked-phrase automod and XP leveling. The bot also needs the relevant Discord permissions for each feature: Manage Channels, Manage Roles, Moderate Members, Kick Members, Ban Members, and View Channel/Send Messages, and Manage Messages for automod. Its highest role must be above roles it assigns or moderates.
 
 Commands are permission-checked, and destructive channel deletion asks for confirmation. Test new features in a private test server before using them in a live community.
 
@@ -139,3 +139,10 @@ Backups are structural only. They do not contain messages, members, or message h
 
 ### OEG Ultra dashboard foundation
 The `dashboard/` folder documents the planned OAuth2/API/bot-bridge architecture. It is not a live dashboard yet. The bot token and OAuth secrets must remain in private host environment variables. Leveling, advanced automod, channel-template libraries, and a visual automation builder remain future implementation work; they are not represented as shipped features.
+
+
+### Current implementation boundaries
+- Poll and giveaway durations are displayed as suggested windows; they do not automatically close or draw. Staff use **/community giveaway-draw** manually after the entry window.
+- Automod currently supports configured blocked words/phrases only. It is not yet a full spam, invite-link, raid, or mention-spam defense suite.
+- Channel templates currently preserve text-channel topic, slowmode, and NSFW setting; they do not yet clone channel permission overwrites.
+- The OEG Ultra dashboard folder is an architecture foundation only. A working OAuth2 dashboard, live API, and visual automation builder are still separate development work.
