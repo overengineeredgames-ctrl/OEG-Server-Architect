@@ -15,5 +15,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: python -m py_compile bot.py features.py templates.py
-      - run: python -c "import templates; print('Template commands imported successfully')"
+      - run: python -m py_compile bot.py features.py templates.py advanced_features.py
+      - run: python -c "import templates, advanced_features; print('Template and advanced commands imported successfully')"
