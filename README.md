@@ -146,3 +146,9 @@ The `dashboard/` folder documents the planned OAuth2/API/bot-bridge architecture
 - Automod currently supports configured blocked words/phrases only. It is not yet a full spam, invite-link, raid, or mention-spam defense suite.
 - Channel templates currently preserve text-channel topic, slowmode, and NSFW setting; they do not yet clone channel permission overwrites.
 - The OEG Ultra dashboard folder is an architecture foundation only. A working OAuth2 dashboard, live API, and visual automation builder are still separate development work.
+
+## Central menu
+
+Use `/menu` to open the OEG Server Architect control panel. It groups the bot's tools into Server Setup, My Templates, Protection & Moderation, Server Management, Community, and Statistics. The menu is private to the person who opened it.
+
+The first menu release is the navigation/dashboard layer. Existing slash-command groups remain registered temporarily while their actions are migrated into interactive menu forms; `/reset` also remains a separate command because it is destructive and requires its own confirmation. Do not remove the legacy commands until their menu replacements are implemented and tested.
