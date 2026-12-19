@@ -25,6 +25,8 @@ from templates import register_template_commands
 register_template_commands(bot)
 from advanced_features import register_advanced_commands
 register_advanced_commands(bot)
+from menu import register_menu_command
+register_menu_command(bot)
 
 TYPE_CHOICES = [
     app_commands.Choice(name="Business", value="business"),
