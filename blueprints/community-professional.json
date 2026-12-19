@@ -1,0 +1,120 @@
+{
+  "display_name": "Professional Community",
+  "description": "A welcoming general-purpose community with information, conversation, events, and staff spaces. A polished professional presentation with a coordinated business-style color system.",
+  "roles": [
+    {
+      "name": "Administrator",
+      "colour": "1F3A5F",
+      "hoist": true,
+      "permissions": {
+        "manage_guild": true,
+        "manage_channels": true,
+        "manage_roles": true
+      }
+    },
+    {
+      "name": "Moderator",
+      "colour": "2F6690",
+      "hoist": true,
+      "permissions": {
+        "manage_messages": true,
+        "kick_members": true,
+        "moderate_members": true
+      }
+    },
+    {
+      "name": "Member",
+      "colour": "3A7CA5",
+      "hoist": true
+    },
+    {
+      "name": "New Member",
+      "colour": "16425B"
+    }
+  ],
+  "categories": [
+    {
+      "name": "START HERE",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome! Start here to learn about the community."
+        },
+        {
+          "name": "rules",
+          "topic": "Read the community rules before participating."
+        },
+        {
+          "name": "announcements",
+          "topic": "Official community updates."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "The main place to chat."
+        },
+        {
+          "name": "introductions",
+          "topic": "Introduce yourself to everyone."
+        },
+        {
+          "name": "media",
+          "topic": "Share images, videos, and creations."
+        },
+        {
+          "name": "suggestions",
+          "topic": "Share ideas to improve the community."
+        }
+      ]
+    },
+    {
+      "name": "EVENTS",
+      "channels": [
+        {
+          "name": "events",
+          "topic": "Upcoming community events."
+        },
+        {
+          "name": "event-chat",
+          "topic": "Talk about community events."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "General Voice",
+          "type": "voice"
+        },
+        {
+          "name": "Event Lounge",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF",
+      "visible_to_roles": [
+        "Administrator",
+        "Moderator"
+      ],
+      "channels": [
+        {
+          "name": "staff-chat",
+          "topic": "Private staff coordination."
+        },
+        {
+          "name": "mod-logs",
+          "topic": "Moderator notes and reports."
+        }
+      ]
+    }
+  ],
+  "theme": "professional",
+  "theme_description": "A polished professional presentation with a coordinated business-style color system."
+}
