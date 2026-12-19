@@ -1,0 +1,119 @@
+{
+  "display_name": "Modern Business",
+  "description": "A professional workspace for announcements, customer communication, projects, and team coordination. A clean modern presentation with restrained colors and a streamlined visual identity.",
+  "roles": [
+    {
+      "name": "Owner",
+      "colour": "263238",
+      "hoist": true,
+      "permissions": {
+        "manage_guild": true,
+        "manage_channels": true,
+        "manage_roles": true
+      }
+    },
+    {
+      "name": "Manager",
+      "colour": "008C95",
+      "hoist": true,
+      "permissions": {
+        "manage_messages": true
+      }
+    },
+    {
+      "name": "Team",
+      "colour": "546E7A",
+      "hoist": true
+    },
+    {
+      "name": "Client",
+      "colour": "26A69A"
+    },
+    {
+      "name": "Guest",
+      "colour": "78909C"
+    }
+  ],
+  "categories": [
+    {
+      "name": "WELCOME DESK",
+      "channels": [
+        {
+          "name": "welcome",
+          "topic": "Welcome to our business community."
+        },
+        {
+          "name": "rules",
+          "topic": "Read our community and service guidelines."
+        },
+        {
+          "name": "announcements",
+          "topic": "Official company updates."
+        }
+      ]
+    },
+    {
+      "name": "CUSTOMER AREA",
+      "channels": [
+        {
+          "name": "general",
+          "topic": "General questions and conversation."
+        },
+        {
+          "name": "services",
+          "topic": "Information about our services."
+        },
+        {
+          "name": "feedback",
+          "topic": "Share feedback and suggestions."
+        }
+      ]
+    },
+    {
+      "name": "PROJECTS",
+      "channels": [
+        {
+          "name": "project-updates",
+          "topic": "Progress and project announcements."
+        },
+        {
+          "name": "collaboration",
+          "topic": "Coordinate work and shared projects."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "Meeting Room",
+          "type": "voice"
+        },
+        {
+          "name": "Team Lounge",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "INTERNAL TEAM",
+      "visible_to_roles": [
+        "Owner",
+        "Manager",
+        "Team"
+      ],
+      "channels": [
+        {
+          "name": "team-chat",
+          "topic": "Private team discussion."
+        },
+        {
+          "name": "planning",
+          "topic": "Internal planning and coordination."
+        }
+      ]
+    }
+  ],
+  "theme": "modern",
+  "theme_description": "A clean modern presentation with restrained colors and a streamlined visual identity."
+}
