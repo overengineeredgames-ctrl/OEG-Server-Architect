@@ -152,3 +152,11 @@ The `dashboard/` folder documents the planned OAuth2/API/bot-bridge architecture
 Use `/menu` to open the OEG Server Architect control panel. It groups the bot's tools into Server Setup, My Templates, Protection & Moderation, Server Management, Community, and Statistics. The menu is private to the person who opened it.
 
 The first menu release is the navigation/dashboard layer. Existing slash-command groups remain registered temporarily while their actions are migrated into interactive menu forms; `/reset` also remains a separate command because it is destructive and requires its own confirmation. Do not remove the legacy commands until their menu replacements are implemented and tested.
+
+### Menu migration status
+- `/menu` now contains working interactive Server Setup and My Templates sections.
+- Server Setup supports layout preview, additive layout builds, confirmed layout replacement, Quickset, and confirmed Quickset replacement.
+- My Templates supports save, list, inspect, additive load, confirmed replacement, rename, delete, and additive backup restore.
+- The old `/config`, `/temp`, and `/swap` slash-command groups are no longer registered. Their actions are accessed through `/menu`.
+- Other feature groups are being migrated in later stages; until then, their existing slash commands remain available. `/reset` remains separate with its own confirmation.
+- Template data remains private to the Discord account that saved it.
