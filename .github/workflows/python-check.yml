@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: python -m py_compile bot.py features.py templates.py advanced_features.py
+      - run: python -m py_compile bot.py features.py templates.py advanced_features.py menu.py
       - run: |
           python -c 'import json,pathlib; p=pathlib.Path("blueprints"); files=list(p.glob("*.json")); [json.loads(x.read_text(encoding="utf-8")) for x in files]; types=["business","community","faction","gaming","government","news","rp","starter","support"]; themes=["gaming","politics","modern","professional","community"]; missing=[f"{t}-{h}.json" for t in types for h in themes if not (p/f"{t}-{h}.json").is_file()]; assert not missing, f"Missing themed blueprints: {missing}"; assert all((p/f"{t}.json").is_file() for t in types), "Missing base blueprint"; print(f"Validated {len(files)} blueprint JSON files and all 45 type/theme combinations")'
-      - run: python -c "import templates, advanced_features; print('Template and advanced commands imported successfully')"
+      - run: python -c "import templates, advanced_features, menu; print('Template, advanced, and menu modules imported successfully')"
