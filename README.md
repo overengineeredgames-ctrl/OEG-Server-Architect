@@ -109,3 +109,30 @@ The bot stores personal templates in `user_templates.json` and pre-replacement b
 ### Developer access bypass
 
 Set `OEG_OWNER_IDS` in the hosting environment to a comma-separated list of trusted Discord user IDs. Those accounts bypass the initial three-template free limit. Do not put Discord bot tokens or other secrets in source code.
+
+
+## Advanced roadmap features (new)
+
+### Server protection
+- **/protect audit** — report bot permission gaps, missing basic channels, and duplicate channel names.
+- **/protect repair** — safely create missing #rules and #general channels.
+- **/protect backup** — save a structural backup (latest five retained).
+- **/protect restore** — additively restore the latest structural backup.
+- **/protect lockdown action:Enable/Disable** — temporarily deny @everyone message sending in text channels, then restore the saved prior values.
+
+Backups are structural only. They do not contain messages, members, or message history. Keep host storage persistent.
+
+### Advanced architecture
+- **/architect permission** — allow, deny, or reset one permission override for a role in a channel.
+- **/architect role-position** — move a manageable role to a chosen position below the bot's highest role.
+
+### Community tools
+- **/community suggestions-channel** — configure the suggestions destination.
+- **/community suggest** — submit suggestions with 👍/👎 reactions.
+- **/community poll** — create a yes/no reaction poll.
+- **/community verification-setup** — configure a verified role and post a persistent verification button.
+- **/community giveaway** — start a reaction-entry giveaway.
+- **/community giveaway-draw** — draw a winner from a giveaway message.
+
+### OEG Ultra dashboard foundation
+The `dashboard/` folder documents the planned OAuth2/API/bot-bridge architecture. It is not a live dashboard yet. The bot token and OAuth secrets must remain in private host environment variables. Leveling, advanced automod, channel-template libraries, and a visual automation builder remain future implementation work; they are not represented as shipped features.
