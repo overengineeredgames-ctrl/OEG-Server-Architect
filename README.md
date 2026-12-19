@@ -123,10 +123,13 @@ Set `OEG_OWNER_IDS` in the hosting environment to a comma-separated list of trus
 Backups are structural only. They do not contain messages, members, or message history. Keep host storage persistent.
 
 ### Advanced architecture
+- **/architect save-channel** and **/architect apply-channel** — save/reuse text channel topics and settings.
 - **/architect permission** — allow, deny, or reset one permission override for a role in a channel.
 - **/architect role-position** — move a manageable role to a chosen position below the bot's highest role.
 
 ### Community tools
+- **/automod add-word**, **/automod remove-word**, and **/automod status** — basic blocked-phrase moderation. Messages containing configured phrases are deleted when the bot has Manage Messages.
+- **/community level** and **/community leaderboard** — XP and levels, with a 60-second per-member earning cooldown.
 - **/community suggestions-channel** — configure the suggestions destination.
 - **/community suggest** — submit suggestions with 👍/👎 reactions.
 - **/community poll** — create a yes/no reaction poll.
