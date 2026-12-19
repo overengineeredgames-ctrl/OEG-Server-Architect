@@ -20,6 +20,8 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 from features import register_feature_commands
 register_feature_commands(bot)
+from templates import register_template_commands
+register_template_commands(bot)
 
 TYPE_CHOICES = [
     app_commands.Choice(name="Business", value="business"),
