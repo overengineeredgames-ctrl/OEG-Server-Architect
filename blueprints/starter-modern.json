@@ -1,0 +1,97 @@
+{
+  "display_name": "Modern Community Starter",
+  "description": "A simple starting layout for a friendly Discord community. A clean modern presentation with restrained colors and a streamlined visual identity.",
+  "roles": [
+    {
+      "name": "Administrator",
+      "colour": "263238",
+      "hoist": true
+    },
+    {
+      "name": "Moderator",
+      "colour": "008C95",
+      "hoist": true
+    },
+    {
+      "name": "Member",
+      "colour": "546E7A",
+      "hoist": true
+    },
+    {
+      "name": "New Member",
+      "colour": "26A69A",
+      "hoist": false
+    }
+  ],
+  "categories": [
+    {
+      "name": "INFORMATION",
+      "channels": [
+        {
+          "name": "welcome",
+          "type": "text",
+          "topic": "Welcome to the community."
+        },
+        {
+          "name": "rules",
+          "type": "text",
+          "topic": "Read the server rules here."
+        },
+        {
+          "name": "announcements",
+          "type": "text",
+          "topic": "Official community announcements."
+        }
+      ]
+    },
+    {
+      "name": "COMMUNITY",
+      "channels": [
+        {
+          "name": "general",
+          "type": "text",
+          "topic": "The main community chat."
+        },
+        {
+          "name": "introductions",
+          "type": "text",
+          "topic": "Introduce yourself."
+        },
+        {
+          "name": "media",
+          "type": "text",
+          "topic": "Share pictures, clips, and creations."
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "channels": [
+        {
+          "name": "General Voice",
+          "type": "voice"
+        },
+        {
+          "name": "Gaming Voice",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "STAFF",
+      "channels": [
+        {
+          "name": "staff-chat",
+          "type": "text",
+          "topic": "Private staff discussion."
+        }
+      ],
+      "visible_to_roles": [
+        "Administrator",
+        "Moderator"
+      ]
+    }
+  ],
+  "theme": "modern",
+  "theme_description": "A clean modern presentation with restrained colors and a streamlined visual identity."
+}
